@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#08111f" name="theme-color"/>
+<meta content="Neyagopi — DevOps Engineer portfolio featuring CI/CD, Kubernetes, OpenShift, Tekton, Harness, AWS and automation experience." name="description"/>
+<title>Neyagopi — DevOps Engineer | Portfolio</title>
+<style>
+:root{
+  --bg:#08111f;--bg2:#0c1830;--panel:#0e1c31;--panel2:#132641;--line:#22395d;--text:#f4f8ff;--muted:#99abc7;--accent:#76f0c6;--accent2:#78a9ff;--accent3:#9a7cff;--danger:#ff8d8d;--shadow:0 24px 70px rgba(0,0,0,.28);
+  --radius:20px;--radius2:28px;--max:1180px;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font:16px/1.7 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:
+ radial-gradient(circle at top right, rgba(118,240,198,.10), transparent 24%),
+ radial-gradient(circle at 15% 20%, rgba(120,169,255,.13), transparent 30%),
+ linear-gradient(180deg,var(--bg),#091222 50%, #08101e);color:var(--text)}
+a{color:inherit;text-decoration:none} img{max-width:100%}
+h1,h2,h3,h4,p{margin:0} button{font:inherit}
+.wrap{width:min(var(--max), calc(100% - 34px));margin:auto}
+.skip{position:absolute;left:-9999px;top:0} .skip:focus{left:12px;top:12px;padding:10px 14px;border-radius:10px;background:var(--accent);color:#042018;z-index:50}
+.top{position:sticky;top:0;z-index:40;background:rgba(8,17,31,.76);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.brand{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem} .brand span{color:var(--accent)}
+.links{display:flex;gap:18px;align-items:center;color:var(--muted);font-size:.92rem}
+.links a{padding:8px 0;position:relative}
+.links a::after{content:'';position:absolute;left:0;bottom:2px;width:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:.25s}
+.links a:hover,.links a:focus{color:var(--text)} .links a:hover::after,.links a:focus::after{width:100%}
+.menu{display:none;background:var(--panel);color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:12px}
+.hero{position:relative;padding:72px 0 36px;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;filter:blur(26px);opacity:.65;pointer-events:none}
+.hero::before{width:220px;height:220px;border-radius:50%;right:-40px;top:10px;background:rgba(118,240,198,.13)}
+.hero::after{width:250px;height:250px;border-radius:50%;left:-80px;top:160px;background:rgba(120,169,255,.12)}
+.hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:28px;align-items:center}
+.kicker{display:inline-flex;gap:10px;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(118,240,198,.25);background:rgba(118,240,198,.08);color:var(--accent);font-size:.8rem;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+.kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(118,240,198,.14)}
+.hero h1{font-size:clamp(3rem,8vw,6.2rem);line-height:.96;letter-spacing:-.06em;margin-top:20px}
+.hero h1 .gradient{display:block;background:linear-gradient(90deg,var(--text),#cfdcff 40%, #81f2ce 86%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin-top:20px;font-size:clamp(1.05rem,2.1vw,1.35rem);color:#dfe9ff;font-weight:600;max-width:680px}
+.lead{margin-top:14px;color:var(--muted);max-width:690px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 18px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));font-weight:700;box-shadow:var(--shadow);transition:transform .25s ease, border-color .25s ease, background .25s ease}
+.btn:hover{transform:translateY(-2px);border-color:#45648f}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#93ffd8);color:#082018;border-color:transparent;box-shadow:0 18px 34px rgba(118,240,198,.18)}
+.btn.ghost{box-shadow:none;background:transparent}
+.social-mini{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;color:var(--muted);font-size:.95rem}
+.social-mini a:hover{color:var(--accent)}
+.hero-side{display:grid;gap:16px}
+.glass{background:linear-gradient(180deg, rgba(18,34,58,.86), rgba(11,24,44,.95));border:1px solid rgba(134,161,206,.16);border-radius:var(--radius2);box-shadow:var(--shadow)}
+.code-card{padding:22px 22px 20px;position:relative;overflow:hidden}
+.code-card::before{content:'';position:absolute;inset:0;background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.05) 25%, transparent 55%);transform:translateX(-100%);animation:shine 6s linear infinite}
+@keyframes shine{100%{transform:translateX(100%)}}
+.term-top{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff8375} .dot:nth-child(2){background:#f0c674} .dot:nth-child(3){background:#73f0c8}
+.term-title{margin-left:auto;color:var(--muted);font-size:.8rem;font-family:ui-monospace,SFMono-Regular,monospace}
+.term-body{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.9rem;line-height:1.85;color:#d5e1f6}
+.term-body .prompt{color:var(--accent)} .term-body .out{color:#b5c6e1} .term-body .accent{color:#8db8ff}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini-card{padding:18px 18px 16px;border-radius:22px;background:linear-gradient(180deg,rgba(16,33,58,.96),rgba(10,21,38,.95));border:1px solid rgba(126,152,194,.16)}
+.mini-card .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin-bottom:12px}
+.mini-card strong{display:block;font-size:2rem;line-height:1;color:var(--text);letter-spacing:-.04em}
+.mini-card span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.badge{padding:8px 12px;border-radius:999px;border:1px solid rgba(120,169,255,.18);background:rgba(120,169,255,.08);font-size:.82rem;color:#dde8ff}
+.quick-panels{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:22px}
+.panel{padding:20px}
+.panel-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+.panel-title h3{font-size:1rem}
+.panel-title span{font-size:.78rem;color:var(--accent)}
+.progress-group{display:grid;gap:14px}
+.metric{display:grid;gap:8px}
+.metric-head{display:flex;justify-content:space-between;gap:10px;color:#dce7fb;font-size:.93rem}
+.track{height:10px;border-radius:999px;background:#0f1d33;overflow:hidden;border:1px solid rgba(255,255,255,.04)}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.process-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.process-step{padding:14px;border-radius:18px;background:#0d1a2f;border:1px solid rgba(255,255,255,.06)}
+.process-step small{display:block;color:var(--accent);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.process-step b{font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px;margin-top:22px;background:rgba(9,20,36,.55);border:1px solid rgba(255,255,255,.06);border-radius:28px}
+.stat{padding:18px 18px 16px;border-radius:22px;background:linear-gradient(180deg,rgba(19,38,65,.78),rgba(11,22,39,.86));border:1px solid rgba(255,255,255,.05)}
+.stat strong{display:block;font-size:clamp(1.7rem,3.4vw,2.8rem);line-height:1;letter-spacing:-.05em}
+.stat span{display:block;margin-top:10px;color:var(--muted);font-size:.9rem}
+section{padding:78px 0;border-top:1px solid rgba(255,255,255,.06)}
+.section-head{display:flex;justify-content:space-between;gap:18px;align-items:end;margin-bottom:24px}
+.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1;letter-spacing:-.05em}
+.section-head p{max-width:720px;color:var(--muted)}
+.eyebrow{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px;font-weight:700}
+.value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.value-card{padding:26px;border-radius:24px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(14,28,49,.94),rgba(10,20,36,.94));box-shadow:var(--shadow)}
+.value-card .num{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:14px;background:rgba(118,240,198,.12);color:var(--accent);font-weight:800;margin-bottom:18px}
+.value-card h3{margin-bottom:10px;font-size:1.1rem} .value-card p{color:var(--muted)}
+.highlight-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.highlight-card{padding:26px;border-radius:26px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(16,31,56,.95),rgba(10,20,37,.95));position:relative;overflow:hidden}
+.highlight-card::after{content:'';position:absolute;inset:auto -40px -40px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(118,240,198,.10), transparent 68%)}
+.impact-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.impact-box{padding:18px;border-radius:20px;background:#0b182b;border:1px solid rgba(255,255,255,.05)}
+.impact-box strong{display:block;font-size:2rem;line-height:1;margin-bottom:8px;color:var(--accent)}
+.impact-box p{color:var(--muted);font-size:.9rem}
+.stack-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stack-cloud span{padding:10px 13px;border-radius:999px;border:1px solid rgba(118,240,198,.14);background:rgba(118,240,198,.06);color:#e9f6ff;font-size:.88rem}
+.skill-board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.skill-col{padding:24px;border-radius:24px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(13,27,47,.96),rgba(10,20,36,.96))}
+.skill-col h3{margin-bottom:16px;font-size:1.04rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 12px;border-radius:14px;background:#0a1729;border:1px solid rgba(255,255,255,.06);color:#dce8ff;font-size:.88rem}
+.timeline{display:grid;gap:18px}
+.job{display:grid;grid-template-columns:220px 1fr;gap:22px;padding:28px;border-radius:26px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(15,29,51,.96),rgba(10,20,37,.95))}
+.job .date{color:var(--accent);font-size:.86rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.job .role{font-size:1.25rem;font-weight:800;margin-top:10px;line-height:1.15}
+.job .org{margin-top:8px;color:var(--accent2);font-weight:700}
+.job ul{margin:0;padding-left:20px;color:var(--muted)} .job li{margin-bottom:9px}
+.jobs-note{margin-top:14px;color:var(--muted);font-size:.92rem}
+.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.project{padding:26px;border-radius:26px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(16,30,54,.96),rgba(10,20,36,.95));display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.project::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(118,240,198,.03),transparent 50%, rgba(120,169,255,.06));pointer-events:none}
+.project .eyebadge{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:8px 12px;border-radius:999px;background:rgba(120,169,255,.08);border:1px solid rgba(120,169,255,.14);font-size:.78rem;letter-spacing:.10em;text-transform:uppercase;color:#dfe9ff}
+.project h3{font-size:1.2rem} .project p,.project li{color:var(--muted)}
+.project ul{padding-left:20px;margin:0} .project a.inline{color:var(--accent)}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert{padding:24px;border-radius:24px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(17,31,55,.96),rgba(11,20,36,.95))}
+.cert .label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:block}
+.cert p{color:var(--muted);margin-top:8px}
+.contact-card{padding:32px;border-radius:30px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(14,28,50,.96),rgba(9,19,35,.96));display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+.link-list{display:grid;gap:12px}
+.link-row{display:flex;justify-content:space-between;gap:14px;padding:15px 16px;border-radius:16px;background:#0a1729;border:1px solid rgba(255,255,255,.06);color:#dcebff}
+.link-row:hover{border-color:rgba(118,240,198,.38)}
+footer{padding:24px 0 34px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width: 980px){
+  .hero-grid,.highlight-grid,.contact-card,.quick-panels,.project-grid,.skill-board,.cert-grid,.value-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 720px){
+  html{scroll-padding-top:72px}
+  nav{min-height:64px;flex-wrap:wrap;padding:10px 0}
+  .menu{display:block}
+  .links{display:none;width:100%;padding:8px 0 10px;flex-direction:column;align-items:flex-start}
+  .links.open{display:flex}
+  .quick-panels,.process-strip,.project-grid,.skill-board,.cert-grid,.value-grid,.contact-card,.highlight-grid,.hero-grid,.mini-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .section-head{flex-direction:column;align-items:flex-start}
+  .hero{padding-top:44px}
+  .hero h1{font-size:clamp(2.75rem,16vw,4.6rem)}
+}
+@media (max-width: 520px){
+  .wrap{width:min(var(--max), calc(100% - 22px))}
+  .stats{grid-template-columns:1fr}
+  section{padding:62px 0}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<style>/* Motion edition: a single-file, offline-capable visual experience. */
+:root{--bg:#070912;--bg2:#101426;--panel:#101423;--panel2:#171d31;--line:#292f46;--text:#f7f7ff;--muted:#aab1c6;--accent:#9af4dc;--accent2:#9bb3ff;--accent3:#b29aff;--shadow:0 22px 70px #0005;--max:1200px;--radius:22px}
+body{background:radial-gradient(ellipse at 88% 8%,#36236045,transparent 32%),radial-gradient(ellipse at 12% 30%,#0f353b38,transparent 45%),#070912;overflow-x:hidden;position:relative}#particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.6}main,footer{position:relative;z-index:1}#scroll-progress{position:fixed;height:3px;top:0;left:0;width:0;background:linear-gradient(90deg,#83f7d6,#99a8ff,#c7a8ff);z-index:99;box-shadow:0 0 14px #a0edfc}
+.top{background:#090b15d9;border-bottom:1px solid #a4aaff1a}.brand{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:-.02em}.brand-mark{display:grid!important;place-items:center;width:38px;height:38px;border:1px solid #b2a4ff55;background:linear-gradient(145deg,#b19aff30,#86efd51a);border-radius:11px;font-weight:900;font-size:1.25rem;color:#fff!important;position:relative}.brand-mark span{position:absolute;right:5px;bottom:0;color:var(--accent)}.brand .brand-name{color:#fff;font-size:1rem}.links a.active{color:var(--accent)}.links a.active::after{width:100%}
+.hero{padding:76px 0 42px;border-top:0;overflow:visible}.hero-grid{grid-template-columns:1fr 1.02fr;gap:42px}.hero h1{font-size:clamp(4rem,8.4vw,7.9rem);letter-spacing:-.085em;line-height:1.03;margin-top:19px}.hero h1 .gradient{background:linear-gradient(110deg,#fff 15%,#dfd4ff 57%,#a4f5df 95%);background-clip:text;-webkit-background-clip:text}.hero .subtitle{font-size:clamp(1.3rem,2.8vw,2rem);letter-spacing:-.04em;line-height:1.45;min-height:3em;max-width:600px}.kinetic{color:#c0aaff;white-space:normal}.kinetic::after{content:'|';font-weight:400;color:var(--accent);animation:blink .9s steps(1) infinite;margin-left:3px}@keyframes blink{50%{opacity:0}}.lead{max-width:560px;font-size:1rem}.hero .kicker{background:#a5e9db0a;font-size:.72rem;letter-spacing:.08em}.cta .btn{border-radius:100px;padding:12px 20px;font-size:.9rem;box-shadow:none}.btn.primary{background:#abf5df;color:#071a17}.btn:not(.primary){background:#141827a6}.social-mini{font-size:.86rem}.hero-side{min-width:0;display:block}
+.scene{position:relative;isolation:isolate;height:490px;min-height:360px;overflow:hidden;border:1px solid #a6a0f52b;border-radius:32px;background:radial-gradient(ellipse at 50% 44%,#3d32744d,transparent 55%),radial-gradient(ellipse at 55% 80%,#14564c35,transparent 60%),linear-gradient(150deg,#11152a,#080a13 75%);box-shadow:0 30px 100px #0007,inset 0 1px #ffffff12;touch-action:pan-y}.scene:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#a5a9ff0b 1px,transparent 1px),linear-gradient(90deg,#a5a9ff0b 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);z-index:-1}.scene-top,.scene-caption{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;gap:10px;font:10px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:#b0b5d1;z-index:3;pointer-events:none}.scene-top{top:20px}.scene-caption{bottom:19px;letter-spacing:.06em}.scene-top i{display:inline-block;width:7px;height:7px;background:#a9f5dc;box-shadow:0 0 12px #a9f5dc;border-radius:50%;margin-right:5px}.scene canvas{width:100%;height:100%;position:absolute;inset:0;display:block}.orb-label{position:absolute;top:0;left:0;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #bab6ff3b;border-radius:12px;background:linear-gradient(135deg,#202442ee,#14172bea);box-shadow:0 12px 25px #0006,inset 0 1px #ffffff13;transform:translate(-50%,-50%);font-size:11px;font-weight:650;white-space:nowrap;pointer-events:none;will-change:transform;backdrop-filter:blur(8px)}.orb-label svg{width:21px;height:21px}.motion-toggle{position:absolute;z-index:5;right:17px;top:44px;display:flex;align-items:center;gap:7px;background:#121629d9;border:1px solid #ffffff23;border-radius:999px;padding:7px 10px;font-size:10px;color:#d4d7ec;cursor:pointer}.motion-toggle:hover{border-color:var(--accent)}
+.section-label{display:flex;justify-content:space-between;gap:10px;margin-top:32px;color:#929ab8;font:10px/1.5 ui-monospace,monospace;letter-spacing:.12em}.stats{margin-top:12px;gap:12px;padding:0;border:0;background:none;border-radius:0}.stat{min-height:124px;padding:20px;border-radius:20px;background:linear-gradient(145deg,#1b2036cf,#101322f5);border:1px solid #a3a4e31f;position:relative;overflow:hidden}.stat::after{content:'';position:absolute;right:-16px;top:-27px;width:90px;height:90px;background:radial-gradient(circle,#b4a4ff38,transparent 68%)}.stat:nth-child(2){background:linear-gradient(145deg,#193333,#111c2a);border-color:#9af4dc36}.stat strong{font-size:clamp(2rem,4vw,3.2rem);color:#f4f6ff;font-weight:750}.stat:nth-child(2) strong{color:var(--accent)}.stat span{font-size:.8rem;max-width:200px;line-height:1.5}
+section{padding:86px 0;border-color:#9d9aff16}.section-head{align-items:end;gap:32px}.section-head h2{font-size:clamp(2.2rem,4.5vw,3.65rem);letter-spacing:-.06em}.section-head p{max-width:390px;font-size:.94rem}.eyebrow{color:#b6a7ff;letter-spacing:.16em;font-size:.72rem}.value-grid{grid-template-columns:1.35fr 1fr 1fr;gap:14px}.value-card{min-height:230px;position:relative;background:linear-gradient(150deg,#171d33,#0f1422);border-color:#b9b9ff20;padding:24px}.value-card:first-child{background:radial-gradient(ellipse at right top,#384a7850,transparent 70%),linear-gradient(145deg,#1b2739,#101726)}.value-card .num{background:#b3a1ff12;color:#c8b7ff;border:1px solid #b3a1ff29;font:600 .8rem ui-monospace,monospace}.value-card h3{font-size:1.28rem;letter-spacing:-.03em}.value-card p{font-size:.93rem}.highlight-grid{grid-template-columns:1.25fr .85fr;gap:14px}.highlight-card{background:linear-gradient(145deg,#1a2034,#101422);border-color:#b9b9ff20}.impact-box{background:#0b1120a8;border-color:#c4c6ff19}.impact-box strong{color:#c1afff}.stack-cloud span{background:#a7a9f80c;border-color:#a7a9f82b}.skill-col{background:linear-gradient(145deg,#171e30,#101422);border-color:#b9b9ff20}.chip{background:#0e1324;color:#e1e6f9;border-color:#a7a9f81d}.tech-rail{overflow:hidden;margin:5px 0 22px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);border-top:1px solid #b9b9ff15;border-bottom:1px solid #b9b9ff15;padding:14px 0}.rail-track{display:flex;gap:12px;width:max-content;animation:marquee 36s linear infinite}.tech-rail:hover .rail-track,.tech-rail:focus-within .rail-track{animation-play-state:paused}.tech-pill{display:flex;gap:9px;align-items:center;background:#131827;border:1px solid #b9b9ff1e;border-radius:100px;padding:9px 14px;color:#e9eafd;font-size:.8rem;white-space:nowrap}.tech-pill svg{width:22px;height:22px}@keyframes marquee{to{transform:translateX(calc(-50% - 6px))}}
+.timeline{position:relative;padding-left:38px;gap:20px}.timeline:before{content:'';position:absolute;left:12px;top:18px;bottom:18px;width:2px;background:linear-gradient(#b3a4ff,#91eddb,#9b8ee5);box-shadow:0 0 10px #9b8ee5a0}.job{position:relative;background:linear-gradient(145deg,#191e32,#101422);border-color:#b9b9ff20;padding:27px}.job:before{content:'';position:absolute;top:36px;left:-34px;width:13px;height:13px;border:2px solid #c6b9ff;background:#0f1525;border-radius:50%;box-shadow:0 0 0 5px #9d8aff20,0 0 15px #b8aaff88}.job .date{color:#bcaeff}.job .org{color:#9af4dc}.job li{font-size:.95rem}.jobs-note{font-size:.8rem}
+.project-grid{gap:18px}.project{background:linear-gradient(145deg,#171d31,#101422);border-color:#b9b9ff20;padding:18px 20px 24px;overflow:hidden}.project:before{display:none}.project-visual{height:210px;position:relative;overflow:hidden;border:1px solid #b9b9ff29;border-radius:18px;background:radial-gradient(ellipse at 52% 50%,#54459a85,transparent 70%),#0d1224;perspective:650px;isolation:isolate}.project-visual.v1{background:radial-gradient(ellipse at 52% 55%,#225d658f,transparent 72%),#0b1823}.project-gridlines{position:absolute;inset:-40%;background-image:linear-gradient(#b0a9ff20 1px,transparent 1px),linear-gradient(90deg,#b0a9ff20 1px,transparent 1px);background-size:32px 32px;transform:rotateX(62deg) translateY(20%) rotateZ(-14deg);mask-image:radial-gradient(ellipse,#000 0%,transparent 70%)}.project-vlabel,.project-vfoot{position:absolute;left:13px;z-index:3;font:10px ui-monospace,monospace;letter-spacing:.1em;color:#d2ccff}.project-vlabel{top:13px}.project-vfoot{bottom:13px}.project-orbit{position:absolute;left:50%;top:50%;width:200px;height:85px;border:1px solid #a8a5ff65;border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);box-shadow:0 0 30px #a3a3f530}.cube-stack{position:absolute;left:50%;top:48%;width:58px;height:58px;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(35deg);animation:stack-spin 13s linear infinite}.iso-cube{width:58px;height:58px;position:absolute;transform-style:preserve-3d;transform:translate3d(-29px,-29px,0)}.iso-cube.c1{transform:translate3d(-29px,-66px,0)}.iso-cube.c2{transform:translate3d(-29px,0,0)}.iso-cube.c3{transform:translate3d(-29px,66px,0)}.iso-cube i{position:absolute;width:58px;height:58px;border:1px solid #e0d9ff9c;background:linear-gradient(140deg,#b3a0ffba,#7764bb76);box-shadow:inset 0 0 22px #a48dff49}.iso-cube i:nth-child(1){transform:translateZ(29px)}.iso-cube i:nth-child(2){transform:rotateY(90deg) translateZ(29px);background:#6656a8b8}.iso-cube i:nth-child(3){transform:rotateX(90deg) translateZ(29px);background:#dfd3ffd2}.v1 .iso-cube i{border-color:#a1f4dbaa;background:#78d9c096}.v1 .iso-cube i:nth-child(2){background:#235f65cc}.v1 .iso-cube i:nth-child(3){background:#b0fce5d5}.v1 .cube-stack{animation-direction:reverse}@keyframes stack-spin{from{transform:rotateX(-25deg) rotateY(35deg) scale(.74)}to{transform:rotateX(-25deg) rotateY(395deg) scale(.74)}}
+.cert-grid{gap:14px}.cert{background:linear-gradient(145deg,#1b2035,#101422);border-color:#b9b9ff20;position:relative}.cert-icon{width:60px;height:60px;color:#c0aaff;filter:drop-shadow(0 0 12px #9b80ff55);margin-bottom:14px}.cert:first-child .cert-icon{color:#ffc986}.cert-icon svg{width:100%;height:100%}.cert .label{color:var(--accent)}.cert h3{font-size:1.06rem;line-height:1.4}.contact-card{background:radial-gradient(ellipse at top left,#39316c48,transparent 65%),#13172a;border-color:#b9b9ff29}.contact-card h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.06;letter-spacing:-.06em}.link-row{background:#0c1020a6;border-color:#b9b9ff20}
+/* Motion is enabled progressively; content remains visible without JavaScript. */
+.motion-card{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;transition:transform .35s cubic-bezier(.2,.75,.3,1),border-color .25s,box-shadow .25s;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));position:relative}.motion-card:hover{border-color:#b8b0ff60;box-shadow:0 15px 50px #0006}.motion-card::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx) var(--my),#d3caff13,transparent 48%);opacity:0;transition:opacity .3s}.motion-card:hover::after{opacity:1}.js-motion .reveal-item:not(.seen){opacity:0;translate:0 24px}.js-motion .reveal-item{transition:opacity .65s ease,translate .65s cubic-bezier(.2,.8,.2,1),transform .35s,border-color .25s,box-shadow .25s}.js-motion .reveal-item.seen{opacity:1;translate:0 0}.motion-paused *, .motion-paused *::before,.motion-paused *::after{animation-play-state:paused!important}.motion-paused .reveal-item{opacity:1!important;translate:none!important}.motion-paused .motion-card{transform:none!important}.motion-paused .kinetic::after{display:none}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr 1fr;gap:20px}.hero h1{font-size:clamp(3.4rem,8vw,6rem)}.scene{height:420px}.value-grid{grid-template-columns:1fr 1fr}.value-card:first-child{grid-column:span 2}.skill-board,.cert-grid{grid-template-columns:repeat(2,1fr)}.section-head p{max-width:330px}.hero .subtitle{min-height:3em}.highlight-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.hero{padding:44px 0 35px}.hero-grid{grid-template-columns:1fr;gap:24px}.hero h1{font-size:clamp(3.7rem,14vw,6rem)}.hero .subtitle{min-height:0;font-size:1.35rem}.scene{height:390px;min-height:340px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat{min-height:116px;padding:16px}.section-label{font-size:9px;margin-top:24px}.section-label span:last-child{display:none}.section-head{gap:12px}.section-head p{max-width:none}.value-grid,.highlight-grid,.skill-board,.cert-grid,.project-grid{grid-template-columns:1fr}.value-card:first-child{grid-column:auto}.value-card{min-height:0}.timeline{padding-left:26px}.timeline:before{left:6px}.job:before{left:-28px}.job{padding:20px}.scene-caption{font-size:9px;left:15px;right:15px}section{padding:58px 0}.project-visual{height:185px}.contact-card{padding:23px}.orb-label{font-size:10px;padding:6px 8px}.orb-label svg{width:17px;height:17px}}
+@media(max-width:420px){.wrap{width:calc(100% - 28px)}.scene{height:345px}.cta .btn{width:auto;flex:1 1 auto;font-size:.8rem;padding:11px 12px}.scene-caption span:last-child{display:none}.stat strong{font-size:2.35rem}.stat span{font-size:.76rem}.hero h1{font-size:clamp(3.4rem,14vw,4.8rem)}.motion-toggle{right:12px;top:42px}.section-head h2{font-size:2.35rem}}
+@media(prefers-reduced-motion:reduce){.rail-track,.cube-stack,.kinetic::after{animation:none!important}.js-motion .reveal-item{opacity:1!important;translate:none!important}.motion-card{transform:none!important}}
+
+html{overflow-x:clip}.hero{overflow:hidden}.iso-cube i:nth-child(4){transform:rotateY(180deg) translateZ(29px);background:#8172bfaa}.iso-cube i:nth-child(5){transform:rotateY(-90deg) translateZ(29px);background:#9c91d4aa}.iso-cube i:nth-child(6){transform:rotateX(-90deg) translateZ(29px);background:#51468eaa}.v1 .iso-cube i:nth-child(4){background:#448c8cbb}.v1 .iso-cube i:nth-child(5){background:#6ab3abb0}.v1 .iso-cube i:nth-child(6){background:#24545cbb}
+</style><style>
+:focus-visible{outline:2px solid #a9f5dc;outline-offset:4px}
+html{scroll-padding-top:95px}
+.scene-fallback{position:absolute;inset:8% 4% 10%;width:92%;height:82%;pointer-events:none}
+#orb,#orbit-labels,.motion-toggle{visibility:hidden}
+.js-scene #orb,.js-scene #orbit-labels,.js-scene .motion-toggle{visibility:visible}
+.js-scene .scene-fallback{display:none}
+.scene-top span:last-child{white-space:nowrap}
+.scene-caption span:last-child{max-width:48%;text-align:right}
+.hero .subtitle{min-height:3.2em}.hero h1{overflow-wrap:anywhere}
+.cta .btn{min-height:44px}.motion-toggle{min-height:44px}
+.value-grid{grid-template-columns:1.3fr 1fr 1fr}
+.skill-col{padding:23px;min-height:190px}.skill-col h3{font-size:1.15rem;letter-spacing:-.03em}
+.skill-note{font-size:.78rem;color:var(--muted);margin:-8px 0 12px}
+.range-line{height:7px;border-radius:100px;margin:14px 0 6px;background:#ffffff13;overflow:hidden;position:relative}
+.range-line span{position:absolute;left:0;top:0;height:100%;width:30%;background:#9af4dc;border-radius:100px}
+.range-line:after{content:'';position:absolute;left:30%;width:10%;height:100%;background:#b7a9ff;opacity:.8}
+.impact-box small{color:#aab1c6;font-size:.7rem}
+.recognition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.recognition-grid .value-card{min-height:auto;padding:22px}.recognition-grid .num{font-size:.72rem;min-width:42px}
+.lab-art{position:absolute;left:50%;top:48%;transform-style:preserve-3d;width:180px;height:106px;transform:translate(-50%,-50%) rotateX(13deg) rotateY(-17deg);animation:lab-float 7s ease-in-out infinite}
+.lab-plane{position:absolute;inset:0;border:1px solid #a4f5db76;background:linear-gradient(140deg,#4bc3b02c,#142d40db);border-radius:15px;box-shadow:0 12px 25px #0006}
+.lab-plane.rear{transform:translate3d(22px,-18px,-44px)}.lab-plane.middle{transform:translate3d(11px,-9px,-22px)}
+.lab-plane.front{background:linear-gradient(145deg,#1d544bda,#0d202d);overflow:hidden}.lab-plane.front span{position:absolute;left:12px;top:8px;color:#d2f6eb;font:8px ui-monospace,monospace;letter-spacing:.06em}
+@keyframes lab-float{50%{transform:translate(-50%,-55%) rotateX(18deg) rotateY(7deg)}}
+.motion-paused .lab-art{animation-play-state:paused!important}
+@media(max-width:980px){.hero h1{font-size:clamp(3.2rem,7.5vw,6rem)}.value-grid{grid-template-columns:1fr 1fr}.value-card:first-child{grid-column:span 2}}
+@media(max-width:720px){.hero h1{font-size:clamp(3.2rem,13.8vw,5.4rem)}.hero .subtitle{min-height:3.1em}.value-grid,.recognition-grid{grid-template-columns:1fr}.value-card:first-child{grid-column:auto}.skill-col{min-height:0}.links{max-height:70vh;overflow:auto}.links a{padding:10px 0;min-height:44px}.menu{min-height:44px}.scene-caption span:last-child{display:none}.scene{height:350px;min-height:310px}.contact-card .link-row{gap:8px}.link-row span:last-child{overflow-wrap:anywhere;text-align:right}.cta .btn{flex:1 1 135px}.section-head h2{overflow-wrap:anywhere}}
+@media(max-width:420px){.scene{height:310px;min-height:310px}.hero h1{font-size:clamp(3rem,13.2vw,4.4rem)}.hero .subtitle{font-size:1.28rem}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px;min-height:112px}.stat strong{font-size:2rem}.stat span{font-size:.78rem}}
+@media(max-width:350px){.stats{grid-template-columns:1fr}.hero h1{font-size:2.9rem}.impact-metrics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.lab-art,.cube-stack{animation:none!important}html{scroll-behavior:auto}.motion-card{transform:none!important}}
+@media(max-width:720px){html:not(.js-nav) .menu{display:none}html:not(.js-nav) .links{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 15px}html:not(.js-nav) .links a{min-height:0;padding:4px 0}}
+</style></head>
+<body><canvas aria-hidden="true" id="particles"></canvas><div aria-hidden="true" id="scroll-progress"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<nav aria-label="Main navigation" class="wrap">
+<a class="brand" href="#home" aria-label="Neyagopi home"><span class="brand-mark">N<span>.</span></span><span class="brand-name">Neyagopi</span></a>
+<button type="button" aria-controls="navlinks" aria-expanded="false" class="menu">Menu</button>
+<div class="links" id="navlinks">
+<a href="#about">About</a>
+<a href="#impact">Impact</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#certifications">Certifications</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</header>
+<main id="main">
+<section class="hero" id="home">
+<div class="wrap">
+<div class="hero-grid">
+<div>
+<span class="kicker">DevOps Engineer · Chennai, India</span>
+<h1><span class="gradient">Neyagopi</span></h1>
+<p class="subtitle">I build <span class="kinetic" id="kinetic">reliable CI/CD pipelines.</span></p>
+<p class="lead">DevOps Engineer at Tata Consultancy Services with 4+ years of experience in CI/CD modernization, container delivery, migration handling and deployment troubleshooting.</p>
+<div class="cta">
+<a class="btn primary" href="#contact">Let’s connect</a>
+<a class="btn" href="#projects">View projects</a>
+<a class="btn ghost" data-resume="true" download="Neyagopi_Resume.pdf" href="resume.pdf">Download resume</a>
+</div>
+<div class="social-mini">
+<a href="https://www.linkedin.com/in/neyagopi-r-995a671b1?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a>
+<a href="https://github.com/neyagopi75" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+<a href="mailto:neyagopi75@gmail.com">neyagopi75@gmail.com ↗</a>
+</div>
+</div>
+<div class="hero-side"><div aria-label="Interactive 3D abstract DevOps sphere with orbiting technology symbols" class="scene" id="scene"><div class="scene-top"><span><i></i> INTERACTIVE 3D</span><span>LOCAL / 3D</span></div><svg class="scene-fallback" viewBox="0 0 420 370" aria-hidden="true"><defs><linearGradient id="facet" x2="1" y2="1"><stop stop-color="#a09aff"/><stop offset="1" stop-color="#4d397b"/></linearGradient></defs><g transform="translate(210 175)"><circle r="122" fill="none" stroke="#b3a7ff44"/><ellipse rx="145" ry="73" transform="rotate(-28)" fill="none" stroke="#a4f5db77"/><ellipse rx="145" ry="65" transform="rotate(40)" fill="none" stroke="#bbaaff77"/><polygon points="0,-84 74,-39 74,39 0,84 -74,39 -74,-39" fill="url(#facet)" stroke="#e5dfff"/><path d="M0 -84 0 0 74 -39M0 0 -74 -39M0 0 0 84" stroke="#e5dfff99" fill="none"/><circle cx="135" cy="-43" r="5" fill="#9af4dc"/><circle cx="-119" cy="65" r="5" fill="#beadff"/></g></svg><canvas aria-hidden="true" id="orb"></canvas><div aria-hidden="true" id="orbit-labels"><div class="orb-label" data-orbit="0"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7Z" fill="#326ce5"></path><circle cx="12" cy="12" fill="none" r="5" stroke="white" stroke-width="1.4"></circle><path d="M12 5v14M5 12h14M7 7l10 10M17 7 7 17" stroke="white" stroke-linecap="round" stroke-width="1.4"></path><circle cx="12" cy="12" fill="white" r="1.6"></circle></svg><span>Kubernetes</span></div><div class="orb-label" data-orbit="1"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 11h3V8h4v3h1V5h4v6h1V8h4v3h1c.7-1.7 2.4-2.6 3.5-2.5-.1 2-1.1 3.7-3.5 4.5C19 18 15 21 9 21 4 21 1 18 1 14v-3Z" fill="#2496ed"></path><path d="M5 13h3m2 0h3m2 0h3" stroke="#a6dfff"></path></svg><span>Docker</span></div><div class="orb-label" data-orbit="2"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 9h7l3-5 3 5h7l-2 5-5 1-3 5-3-5-5-1Z" fill="#b6a2ff"></path><path d="M12 4v16l3-5 5-1 2-5h-7Z" fill="#7059c7"></path></svg><span>Tekton</span></div><div class="orb-label" data-orbit="3"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 3h5v7h8V3h5v18h-5v-7H8v7H3Z" fill="#00adef"></path><path d="M3 3h5v7H3Z" fill="#7de8ff"></path></svg><span>Harness</span></div><div class="orb-label" data-orbit="4"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="7" stroke="#82b9ff" stroke-width="2"></circle><circle cx="12" cy="12" fill="#82b9ff" r="2"></circle><path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20" stroke="#82b9ff" stroke-linecap="round" stroke-width="1.6"></path></svg><span>Helm</span></div><div class="orb-label" data-orbit="5"><svg aria-hidden="true" viewbox="0 0 24 24"><rect fill="#f45d48" height="16" rx="2" transform="rotate(45 12 12)" width="16" x="4" y="4"></rect><path d="M7 7l10 10M10 10v7" stroke="white" stroke-width="1.5"></path><circle cx="10" cy="10" fill="white" r="1.8"></circle><circle cx="10" cy="17" fill="white" r="1.8"></circle><circle cx="17" cy="17" fill="white" r="1.8"></circle></svg><span>Git</span></div></div><div class="scene-caption"><span>01 — DELIVERY IN MOTION</span><span>Move your pointer to explore</span></div><button aria-pressed="false" class="motion-toggle" aria-label="Pause or resume page motion" id="motion-toggle" title="Pause or resume animations" type="button">Ⅱ <span>Pause motion</span></button></div></div>
+</div>
+<div class="section-label"><span>01 / IMPACT AT A GLANCE</span><span>ENGINEERING IN NUMBERS</span></div><div class="stats">
+<div class="stat motion-card reveal-item"><strong aria-label="4+" data-count="4" data-suffix="+">4+</strong><span>Years of DevOps experience</span></div>
+<div class="stat motion-card reveal-item"><strong aria-label="300+" data-count="300" data-suffix="+">300+</strong><span>Application migrations successfully handled</span></div>
+<div class="stat motion-card reveal-item"><strong aria-label="400+" data-count="400" data-suffix="+">400+</strong><span>Build &amp; deployment issues resolved</span></div>
+<div class="stat motion-card reveal-item"><strong aria-label="3" data-count="3" data-suffix="">3</strong><span>Professional cloud certifications</span></div>
+</div>
+
+</div>
+</section>
+<section id="about">
+<div class="wrap">
+<div class="section-head reveal-item">
+<div>
+<span class="eyebrow">About</span>
+<h2>I make application delivery repeatable.</h2>
+</div>
+<p>My work brings CI/CD modernization, container deployments and troubleshooting together.</p>
+</div>
+<div class="value-grid">
+<article class="value-card motion-card reveal-item"><span class="num">01</span><h3>Migration at scale</h3><p>Handled large-scale application migration work, helping teams move from legacy delivery approaches to more standardized Tekton and Harness-based workflows.</p></article>
+<article class="value-card motion-card reveal-item"><span class="num">02</span><h3>Deployment reliability</h3><p>Worked on reusable Helm patterns, rollout support, readiness troubleshooting and platform issue resolution to improve release consistency.</p></article>
+<article class="value-card motion-card reveal-item"><span class="num">03</span><h3>Automation mindset</h3><p>Used Terraform, Ansible and scripting to reduce manual work, improve repeatability and support faster platform operations.</p></article>
+</div>
+</div>
+</section>
+<section id="impact">
+<div class="wrap">
+<div class="section-head reveal-item">
+<div>
+<span class="eyebrow">Impact</span>
+<h2>Delivery impact at scale.</h2>
+</div>
+<p>Highlights from my enterprise engineering work at TCS.</p>
+</div>
+<div class="highlight-grid">
+<div class="highlight-card motion-card reveal-item">
+<h3>Enterprise delivery experience</h3>
+<p style="margin-top:10px;color:var(--muted)">At TCS, I supported CI/CD pipelines and deployment workflows for enterprise banking systems, with emphasis on migration enablement, container delivery and operational troubleshooting.</p>
+<div class="impact-metrics">
+<div class="impact-box"><strong>3</strong><p>Apache HTTP Server workloads migrated to OpenShift without downtime.</p></div>
+<div class="impact-box"><strong>30–40%</strong><p>Average pipeline duration reduction through parallel stages.</p><div class="range-line" aria-hidden="true"><span></span></div><small>Reduction: 30–40% of previous duration</small></div>
+<div class="impact-box"><strong>100+</strong><p>OpenShift namespaces and Kubernetes clusters involved in deployment handling.</p></div>
+<div class="impact-box"><strong>20+</strong><p>Linux hosts automated with Ansible; execution time reduced to 10–12 minutes.</p></div>
+</div>
+</div>
+<div class="highlight-card motion-card reveal-item">
+<h3>Technology snapshot</h3>
+<p style="margin-top:10px;color:var(--muted)">Tools across continuous delivery, container platforms, automation and security.</p>
+<div class="stack-cloud">
+<span>Tekton</span><span>Harness NextGen CD</span><span>Helm</span><span>Kubernetes</span><span>OpenShift</span><span>Docker</span><span>JFrog Artifactory</span><span>AWS</span><span>Terraform</span><span>Ansible</span><span>SonarQube</span><span>Snyk</span><span>Black Duck</span><span>GitHub</span><span>Bitbucket</span><span>ServiceNow</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="skills">
+<div class="wrap">
+<div class="section-head reveal-item">
+<div><span class="eyebrow">Skills</span><h2>Core technical areas.</h2></div>
+<p>Tools and technologies grouped by engineering discipline.</p>
+</div>
+<div class="skill-board"><article class="skill-col motion-card reveal-item"><h3>CI/CD &amp; release engineering</h3><p class="skill-note">Enterprise delivery focus</p><div class="chips"><span class="chip">Tekton</span><span class="chip">Harness NextGen CD</span><span class="chip">JFrog Artifactory</span><span class="chip">Git</span><span class="chip">Bitbucket</span><span class="chip">GitHub</span></div></article><article class="skill-col motion-card reveal-item"><h3>Containers &amp; platforms</h3><div class="chips"><span class="chip">Kubernetes</span><span class="chip">OpenShift</span><span class="chip">Docker</span><span class="chip">Helm</span><span class="chip">Kustomize</span><span class="chip">HPA</span><span class="chip">Resource quotas</span></div></article><article class="skill-col motion-card reveal-item"><h3>Cloud &amp; infrastructure</h3><p class="skill-note">Cloud and platform skills from résumé</p><div class="chips"><span class="chip">AWS EKS</span><span class="chip">EC2</span><span class="chip">S3</span><span class="chip">IAM</span><span class="chip">VPC</span><span class="chip">ALB</span><span class="chip">Lambda</span><span class="chip">Azure VM</span><span class="chip">VNet</span></div></article><article class="skill-col motion-card reveal-item"><h3>Infrastructure automation</h3><div class="chips"><span class="chip">Terraform</span><span class="chip">Terraform Enterprise</span><span class="chip">Ansible</span><span class="chip">Linux</span><span class="chip">Bash</span><span class="chip">YAML</span><span class="chip">Python</span></div></article><article class="skill-col motion-card reveal-item"><h3>Security &amp; observability</h3><div class="chips"><span class="chip">SonarQube</span><span class="chip">Snyk</span><span class="chip">Black Duck</span><span class="chip">HashiCorp Vault</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">CloudWatch</span></div></article><article class="skill-col motion-card reveal-item"><h3>Additional delivery tools</h3><p class="skill-note">Jenkins is also used in my personal lab</p><div class="chips"><span class="chip">Jenkins</span><span class="chip">UDeploy</span><span class="chip">GitHub Actions</span><span class="chip">TeamCity</span><span class="chip">Azure DevOps</span><span class="chip">AWS ECR</span><span class="chip">Jira</span><span class="chip">ServiceNow</span></div></article></div>
+</div>
+</section>
+<section id="experience">
+<div class="wrap">
+<div class="section-head reveal-item">
+<div><span class="eyebrow">Experience</span><h2>Professional journey.</h2></div>
+<p>My journey through enterprise delivery, migration and platform operations.</p>
+</div>
+<div class="timeline">
+<article class="job motion-card reveal-item">
+<div>
+<div class="date">Nov 2025 – Present</div>
+<div class="role">DevOps Engineer – AWS &amp; Container Platforms</div>
+<div class="org">Tata Consultancy Services · Banking client project · Chennai</div>
+</div>
+<div>
+<ul>
+<li>Prepared monthly reports on pipeline reliability, migration progress and release targets, while coordinating build and deployment escalations and KT sessions.</li>
+<li>Created reusable Terraform modules in Terraform Enterprise for AWS dev, UAT and production accounts and troubleshot plan / apply issues across accounts.</li>
+<li>Migrated three Apache HTTP Server workloads from bare metal and VMs to OpenShift without downtime, using YAML manifests, Routes, readiness probes and approved cutover runbooks.</li>
+<li>Automated configuration and deployments on 20+ Linux hosts using Ansible, reducing execution time to 10–12 minutes. Supported deployment handling, rolling updates and CPU/memory quotas across 100+ OpenShift namespaces and Kubernetes clusters.</li>
+<li>Deployed microservices to AWS EKS using Helm and images from JFrog Artifactory while managing Secrets and ConfigMaps and automating Lambda publishing using Tekton.</li>
+</ul>
+</div>
+</article>
+<article class="job motion-card reveal-item">
+<div>
+<div class="date">Sep 2022 – Oct 2025</div>
+<div class="role">DevOps Engineer</div>
+<div class="org">Tata Consultancy Services · Banking client project · Chennai</div>
+</div>
+<div>
+<ul>
+<li>Successfully handled 300+ application migrations from Jenkins and UDeploy to Tekton and Harness NextGen CD.</li>
+<li>Reduced average pipeline duration by 30–40% using parallel stages and helped application teams adopt shared pipeline templates through KT sessions.</li>
+<li>Built multi-stage Harness CD pipelines and reusable Helm charts with health checks, rollback flows, Vault integration and Helm lint, template and test checks.</li>
+<li>Containerized banking applications using Docker, standardized image tagging and promotion in JFrog Artifactory, and integrated quality / security scans through SonarQube, Snyk and Black Duck.</li>
+<li>Resolved 400+ build and deployment issues using pipeline logs, ServiceNow and Jira, documenting fixes to reduce repeat incidents and improve resolution speed.</li>
+</ul>
+</div>
+</article>
+</div>
+<p class="jobs-note">Enterprise work is described at a high level; internal configurations and diagrams are not included.</p>
+</div>
+</section>
+<section id="projects">
+<div class="wrap">
+<div class="section-head reveal-item">
+<div><span class="eyebrow">Projects</span><h2>Featured work.</h2></div>
+<p>Enterprise delivery experience and a separate personal cloud automation project.</p>
+</div>
+<div class="project-grid">
+<article class="project motion-card reveal-item"><div aria-hidden="true" class="project-visual v0"><div class="project-vlabel">MIGRATION / 300+</div><div class="project-gridlines"></div><div class="cube-stack"><div class="iso-cube c1"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="iso-cube c2"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="iso-cube c3"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="project-orbit"></div><span class="project-vfoot">CI/CD MODERNIZATION</span></div>
+<span class="eyebadge">Enterprise impact</span>
+<h3>CI/CD migration and platform enablement</h3>
+<p>CI/CD modernization and deployment enablement in an enterprise environment.</p>
+<ul>
+<li>Handled migration activity for 300+ applications moving from Jenkins and UDeploy toward Tekton and Harness-based workflows.</li>
+<li>Supported reusable templates, standardization and rollout troubleshooting for containerized deployments.</li>
+<li>Worked across Helm, OpenShift, Kubernetes, JFrog and ticket-driven operational support.</li>
+</ul>
+</article>
+<article class="project motion-card reveal-item"><div aria-hidden="true" class="project-visual v1"><div class="project-vlabel">PERSONAL LAB / AWS</div><div class="project-gridlines"></div><div class="lab-art"><div class="lab-plane rear"></div><div class="lab-plane middle"></div><div class="lab-plane front"><svg viewBox="0 0 180 106" width="180" height="106"><path d="M16 82H164M16 59H164M16 36H164" stroke="#b1f5d733" stroke-width="1"/><path d="M16 76 38 65 57 72 78 40 100 52 124 27 146 36 164 18" fill="none" stroke="#b8fbe4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#adf8dd"><circle cx="38" cy="65" r="3"/><circle cx="78" cy="40" r="3"/><circle cx="124" cy="27" r="3"/><circle cx="164" cy="18" r="3"/></g><path d="M16 88H164" stroke="#9af4dc77" stroke-width="1"/></svg><span>MONITORING / LAB</span></div></div><div class="project-orbit"></div><span class="project-vfoot">DEVSECOPS · EKS</span></div>
+<span class="eyebadge">Personal project</span>
+<h3>AWS DevSecOps &amp; EKS Monitoring Project</h3>
+<p>A hands-on personal project exploring cloud provisioning, delivery automation and monitoring.</p>
+<ul>
+<li>Provisioned AWS EC2, IAM, ECR and EKS using Terraform.</li>
+<li>Created a Jenkins pipeline for Python build checks, Terraform validation, Snyk scans, Docker builds, ECR pushes and Helm deployments.</li>
+<li>Configured Prometheus monitoring using Kustomize.</li>
+</ul>
+<a class="inline" href="https://github.com/neyagopi75/aws-devsecops-project" rel="noopener noreferrer" target="_blank">View GitHub repository ↗</a>
+</article>
+</div>
+</div>
+</section>
+<section id="certifications">
+<div class="wrap">
+<div class="section-head reveal-item">
+<div><span class="eyebrow">Certifications</span><h2>Professional credentials.</h2></div>
+<p>Professional credentials across AWS and Microsoft Azure.</p>
+</div>
+<div class="cert-grid">
+<article class="cert motion-card reveal-item"><div aria-hidden="true" class="cert-icon"><svg viewbox="0 0 64 64"><path d="M32 3 57 17v30L32 61 7 47V17Z" fill="none" stroke="currentColor" stroke-width="2"></path><path d="M20 32l8 8 16-17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></svg></div><span class="label">AWS</span><h3>AWS Certified DevOps Engineer – Professional</h3><p>DOP-C02</p></article>
+<article class="cert motion-card reveal-item"><div aria-hidden="true" class="cert-icon"><svg viewbox="0 0 64 64"><path d="M32 3 57 17v30L32 61 7 47V17Z" fill="none" stroke="currentColor" stroke-width="2"></path><path d="M20 32l8 8 16-17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></svg></div><span class="label">Microsoft</span><h3>Microsoft Certified: DevOps Engineer Expert</h3><p>AZ-400</p></article>
+<article class="cert motion-card reveal-item"><div aria-hidden="true" class="cert-icon"><svg viewbox="0 0 64 64"><path d="M32 3 57 17v30L32 61 7 47V17Z" fill="none" stroke="currentColor" stroke-width="2"></path><path d="M20 32l8 8 16-17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></svg></div><span class="label">Microsoft</span><h3>Microsoft Certified: Azure Administrator Associate</h3><p>AZ-104</p></article>
+</div>
+<div class="recognition-grid"><article class="value-card motion-card reveal-item"><span class="num">EDU</span><h3>B.Tech · 2018–2022</h3><p>Sri Manakula Vinayagar Engineering College<br>CGPA: 8.43 / 10</p></article><article class="value-card motion-card reveal-item"><span class="num">★</span><h3>Awards at TCS</h3><p>Star of the Month (twice)<br>On the Spot Award</p></article></div></div>
+</section>
+<section id="contact">
+<div class="wrap">
+<div class="contact-card motion-card reveal-item">
+<div>
+<span class="eyebrow">Contact</span>
+<h2>Interested in DevOps, platform or CI/CD roles.</h2>
+<p style="margin-top:14px;color:var(--muted)">If you are hiring for DevOps Engineer, Platform Engineer, CI/CD Engineer or container platform roles, feel free to connect.</p>
+<div class="badge-row" style="margin-top:18px">
+<span class="badge">Chennai preferred</span>
+<span class="badge">Bengaluru open</span>
+<span class="badge">4+ years experience</span>
+</div>
+</div>
+<div class="link-list">
+<a class="link-row" href="mailto:neyagopi75@gmail.com"><span>Email</span><span>neyagopi75@gmail.com ↗</span></a>
+<a class="link-row" href="https://www.linkedin.com/in/neyagopi-r-995a671b1?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" rel="noopener noreferrer" target="_blank"><span>LinkedIn</span><span>/in/neyagopi-r-995a671b1 ↗</span></a>
+<a class="link-row" href="https://github.com/neyagopi75" rel="noopener noreferrer" target="_blank"><span>GitHub</span><span>@neyagopi75 ↗</span></a>
+<a class="link-row" data-resume="true" download="Neyagopi_Resume.pdf" href="resume.pdf"><span>Resume</span><span>Download PDF ↓</span></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<span>© 2026 Neyagopi</span>
+<span>CI/CD · Container delivery · Automation</span>
+<a href="#home">Back to top ↑</a>
+</div>
+</footer>
+<script>
+const menu = document.querySelector('.menu');
+const links = document.querySelector('.links');
+if(menu && links){
+  document.documentElement.classList.add('js-nav');
+  menu.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  }));
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){
+      links.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+</script>
+<script>(()=>{'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches, frame=0, last=0, time=0, sceneVisible=true, pointer={x:0,y:0,tx:0,ty:0}, pagePointer={x:-1000,y:-1000};
+const toggle=$('#motion-toggle'), scene=$('#scene'), orb=$('#orb'), bg=$('#particles'), oc=orb.getContext('2d'), bc=bg.getContext('2d'), labels=$$('.orb-label');
+if(!oc||!bc||!toggle)return;
+document.documentElement.classList.add('js-scene');
+const TAU=Math.PI*2; let W=0,H=0,BW=0,BH=0,particles=[];
+const resizeCanvas=(c,ctx,w,h)=>{const d=Math.min(devicePixelRatio||1,innerWidth<720?1.35:1.75);c.width=Math.max(1,Math.round(w*d));c.height=Math.max(1,Math.round(h*d));ctx.setTransform(d,0,0,d,0,0);};
+function resize(){const r=scene.getBoundingClientRect();W=r.width;H=r.height;resizeCanvas(orb,oc,W,H);BW=innerWidth;BH=innerHeight;resizeCanvas(bg,bc,BW,BH);particles=Array.from({length:Math.min(innerWidth<720?28:54,Math.max(12,Math.floor(BW*BH/22000)))},(_,i)=>({x:((i*0.61803398875)%1)*BW,y:((i*0.41421356237+.31)%1)*BH,vx:Math.sin(i*21)*.17,vy:Math.cos(i*13)*.13,r:.5+(i%4)*.28}));drawScene(time);drawParticles(0);}
+const rotate=(p,ax,ay,az=0)=>{let [x,y,z]=p;let c=Math.cos(ax),s=Math.sin(ax);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(ay);s=Math.sin(ay);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(az);s=Math.sin(az);return [x*c-y*s,x*s+y*c,z];};
+// A perspective-projected 3D model; all geometry and animation are rendered locally.
+const phi=(1+Math.sqrt(5))/2;
+const verts=[[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]].map(p=>p.map(x=>x/Math.sqrt(1+phi*phi)));
+const faces=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+function drawScene(t){if(!W||!H)return;const c=oc;c.clearRect(0,0,W,H);const size=Math.min(W*.31,H*.32),cx=W/2,cy=H*.51,cam=5.8,rx=.22+pointer.y*.35,ry=t*.36+pointer.x*.5;const project=p=>{const k=cam/(cam-p[2]);return [cx+p[0]*size*k,cy+p[1]*size*k,p[2],k];};const path=(pts,close=false)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));if(close)c.closePath();};
+const glow=c.createRadialGradient(cx,cy,0,cx,cy,size*1.56);glow.addColorStop(0,'rgba(148,121,255,.19)');glow.addColorStop(.48,'rgba(77,112,196,.10)');glow.addColorStop(1,'rgba(6,10,20,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
+// Outer wire globe with latitude/longitude lines and star nodes.
+for(let i=-4;i<=4;i++){let lat=i*Math.PI/10,pts=[];for(let j=0;j<=96;j++){let a=j*TAU/96;pts.push(project(rotate([1.04*Math.cos(lat)*Math.cos(a),1.04*Math.sin(lat),1.04*Math.cos(lat)*Math.sin(a)],rx,ry)));}path(pts);c.strokeStyle='rgba(166,165,255,.15)';c.lineWidth=.65;c.stroke();}
+for(let i=0;i<12;i++){let a=i*TAU/12,pts=[];for(let j=0;j<=64;j++){let b=j*TAU/64;pts.push(project(rotate([1.04*Math.cos(b)*Math.cos(a),1.04*Math.sin(b),1.04*Math.cos(b)*Math.sin(a)],rx,ry)));}path(pts);c.strokeStyle='rgba(166,165,255,.14)';c.lineWidth=.7;c.stroke();}
+// Elliptical orbital rings, projected in 3D and drawn in front/back layers.
+for(let ring=0;ring<3;ring++){let pts=[];for(let j=0;j<=128;j++){const a=j*TAU/128;pts.push(project(rotate([1.52*Math.cos(a),0,1.52*Math.sin(a)],.56+ring*.39,-.35+ring*.6,.37+ring*.65+pointer.x*.2)));}for(let j=1;j<pts.length;j++){const a=pts[j-1],b=pts[j];c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=ring===1?`rgba(151,244,222,${b[2]>0?.55:.13})`:`rgba(178,157,255,${b[2]>0?.55:.13})`;c.lineWidth=b[2]>0?1.35:.7;c.stroke();}}
+// Solid faceted core, depth-sorted with directional lighting.
+const vv=verts.map(p=>rotate(p.map(x=>x*.69),-.2+t*.22,.65+t*.53,pointer.x*.2));const ff=faces.map(f=>({f,z:f.reduce((a,i)=>a+vv[i][2],0)/3})).sort((a,b)=>a.z-b.z);
+for(const {f,z} of ff){const [a,b,d]=f.map(i=>vv[i]);const u=b.map((x,i)=>x-a[i]),v=d.map((x,i)=>x-a[i]);const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const norm=Math.hypot(...n)||1;const light=Math.max(0,(n[0]*-.45+n[1]*-.55+n[2]*.7)/norm);const pts=f.map(i=>project(vv[i]));path(pts,true);const g=c.createLinearGradient(pts[0][0],pts[0][1],pts[2][0],pts[2][1]);g.addColorStop(0,`rgba(${Math.round(79+111*light)},${Math.round(65+110*light)},${Math.round(151+91*light)},${z>0?.87:.38})`);g.addColorStop(1,`rgba(${Math.round(71+83*light)},${Math.round(112+117*light)},${Math.round(166+72*light)},${z>0?.93:.4})`);c.fillStyle=g;c.fill();c.strokeStyle=`rgba(223,226,255,${z>0?.75:.25})`;c.lineWidth=1.1;c.stroke();}
+for(let i=0;i<32;i++){const a=i*2.39996323+t*.09, y=1-2*(i+.5)/32,r=Math.sqrt(1-y*y);const p=project(rotate([r*Math.cos(a)*1.05,y*1.05,r*Math.sin(a)*1.05],rx,ry));c.beginPath();c.arc(p[0],p[1],p[2]>0?1.9:1,0,TAU);c.fillStyle=p[2]>0?'#b8f9e8':'#63648c';c.fill();}
+// Tool chips move around a perspective orbit; their depth controls scale and opacity.
+labels.forEach((el,i)=>{const a=i*TAU/labels.length+t*.20;const radius=1.53;const p=project(rotate([radius*Math.cos(a),0,radius*Math.sin(a)],.44,-.3,.38+pointer.x*.25));const pad=el.offsetWidth/2+7;const x=Math.max(pad,Math.min(W-pad,p[0])),y=Math.max(81,Math.min(H-48,p[1]));const scale=.79+(p[2]+1.6)/3.2*.27;el.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) scale(${scale})`;el.style.zIndex=p[2]>0?'4':'2';el.style.opacity=String(.63+(p[2]+1.6)/3.2*.37);});
+}
+function drawParticles(dt){bc.clearRect(0,0,BW,BH);for(const p of particles){if(!paused){p.x=(p.x+p.vx*dt+BW)%BW;p.y=(p.y+p.vy*dt+BH)%BH;}bc.beginPath();bc.arc(p.x,p.y,p.r,0,TAU);bc.fillStyle='#c0b7ff77';bc.fill();}for(let i=0;i<particles.length;i++){const a=particles[i];for(let j=i+1;j<particles.length;j++){const b=particles[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<95){bc.beginPath();bc.moveTo(a.x,a.y);bc.lineTo(b.x,b.y);bc.strokeStyle=`rgba(139,155,240,${.16*(1-d/95)})`;bc.lineWidth=.65;bc.stroke();}}const d=Math.hypot(a.x-pagePointer.x,a.y-pagePointer.y);if(d<135){bc.beginPath();bc.moveTo(a.x,a.y);bc.lineTo(pagePointer.x,pagePointer.y);bc.strokeStyle=`rgba(156,245,220,${.24*(1-d/135)})`;bc.stroke();}}}
+function loop(now){frame=0;if(paused||document.hidden||!sceneVisible)return;const dt=last?Math.min(40,now-last):16;last=now;time+=dt/1000;pointer.x+=(pointer.tx-pointer.x)*.07;pointer.y+=(pointer.ty-pointer.y)*.07;if(sceneVisible)drawScene(time);if(innerWidth>=720&&sceneVisible)drawParticles(dt/16);frame=requestAnimationFrame(loop);}
+function start(){if(!frame&&!paused&&!document.hidden){last=0;frame=requestAnimationFrame(loop);}}
+const phrase=['reliable CI/CD pipelines.','scalable container delivery.','repeatable deployment workflows.'];let index=0,letter=phrase[0].length,deleting=false,typingTimer=0;const kinetic=$('#kinetic');
+function typing(){clearTimeout(typingTimer);if(paused)return;const str=phrase[index];if(deleting){letter--;kinetic.textContent=str.slice(0,Math.max(0,letter));if(letter<=0){deleting=false;index=(index+1)%phrase.length;typingTimer=setTimeout(typing,240);return;}}else{letter++;kinetic.textContent=str.slice(0,letter);if(letter>=str.length){deleting=true;typingTimer=setTimeout(typing,2300);return;}}typingTimer=setTimeout(typing,deleting?28:46);}
+function applyMotion(){document.documentElement.classList.toggle('motion-paused',paused);toggle.setAttribute('aria-pressed',String(paused));toggle.innerHTML=paused?'▶ <span>Play motion</span>':'Ⅱ <span>Pause motion</span>';if(paused){if(frame)cancelAnimationFrame(frame);frame=0;clearTimeout(typingTimer);kinetic.textContent=phrase[0];index=0;letter=phrase[0].length;deleting=false;$$('[data-count]').forEach(e=>{e.textContent=e.dataset.count+e.dataset.suffix;});drawScene(time);drawParticles(0);}else{start();typingTimer=setTimeout(typing,1700);}}
+toggle.addEventListener('click',()=>{paused=!paused;applyMotion();});reduced.addEventListener?.('change',e=>{paused=e.matches;applyMotion();});document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;}else start();});
+scene.addEventListener('pointermove',e=>{if(paused)return;const r=scene.getBoundingClientRect();pointer.tx=(e.clientX-r.left)/r.width*2-1;pointer.ty=(e.clientY-r.top)/r.height*2-1;},{passive:true});scene.addEventListener('pointerleave',()=>{pointer.tx=0;pointer.ty=0;});window.addEventListener('pointermove',e=>{pagePointer.x=e.clientX;pagePointer.y=e.clientY;},{passive:true});
+$$('.motion-card').forEach(el=>{el.addEventListener('pointermove',e=>{if(paused||e.pointerType==='touch')return;let r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',`${x*100}%`);el.style.setProperty('--my',`${y*100}%`);el.style.setProperty('--rx',`${(0.5-y)*5}deg`);el.style.setProperty('--ry',`${(x-0.5)*5}deg`);});el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg');});});
+function count(el){if(el.dataset.done)return;el.dataset.done='1';const end=Number(el.dataset.count),suffix=el.dataset.suffix||'';if(paused){el.textContent=end+suffix;return;}const begin=performance.now();const step=now=>{if(paused){el.textContent=end+suffix;return;}const t=Math.min(1,(now-begin)/1150);el.textContent=Math.round(end*(1-Math.pow(1-t,3)))+suffix;if(t<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+if('IntersectionObserver'in window){document.documentElement.classList.add('js-motion');const reveal=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');e.target.querySelectorAll('[data-count]').forEach(count);reveal.unobserve(e.target);}});},{threshold:.09});$$('.reveal-item').forEach(el=>reveal.observe(el));new IntersectionObserver(es=>{sceneVisible=es[0].isIntersecting;if(sceneVisible)start();},{rootMargin:'100px'}).observe(scene);const navObserver=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-20% 0px -60% 0px'});$$('main section').forEach(s=>navObserver.observe(s));}
+function scroll(){const max=document.documentElement.scrollHeight-innerHeight;$('#scroll-progress').style.width=(max>0?scrollY/max*100:0)+'%';}window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',resize,{passive:true});
+resize();scroll();applyMotion();})();
+</script></body>
+</html>
